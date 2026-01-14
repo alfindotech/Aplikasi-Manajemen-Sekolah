@@ -1,0 +1,388 @@
+/* ================= ROOT ================= */
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #E0F7FA;
+}
+
+/* ================= LOGIN ================= */
+
+.login-background {
+    -fx-background-color: transparent;
+}
+
+.login-card {
+    -fx-background-color: #ffffff;
+    -fx-padding: 25;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 14, 0, 0, 4);
+}
+
+.login-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1565c0;
+}
+
+/* ================= INPUT FIELD SHORT ================= */
+
+.input-field-short {
+    -fx-pref-width: 220;
+    -fx-max-width: 220;
+    -fx-background-color: #f9fcff;
+    -fx-text-fill: #0d47a1;
+    -fx-prompt-text-fill: #90a4ae;
+    -fx-background-radius: 8;
+    -fx-padding: 10 35 10 12;
+    -fx-border-color: #bbdefb;
+    -fx-border-radius: 8;
+    -fx-font-size: 14px;
+}
+
+.input-field-short:focused {
+    -fx-border-color: #64b5f6;
+}
+
+/* ================= PASSWORD ANCHOR PANE ================= */
+
+.password-anchorpane {
+    -fx-pref-width: 220;
+    -fx-max-width: 220;
+    -fx-min-height: 42;
+}
+
+/* ================= EYE BUTTON ================= */
+
+.eye-button {
+    -fx-background-color: transparent;
+    -fx-padding: 8 10 8 10;
+    -fx-cursor: hand;
+    -fx-focus-traversable: false;
+}
+
+.eye-button:hover {
+    -fx-background-color: #e0e0e0;
+    -fx-background-radius: 8;
+}
+
+.eye-button:focused {
+    -fx-focus-traversable: false;
+}
+
+.eye-icon {
+    -fx-opacity: 0.5;
+}
+
+.eye-button:hover .eye-icon {
+    -fx-opacity: 0.8;
+}
+
+/* ================= PASSWORD FIELD WITH EYE INSIDE ================= */
+
+.password-field-container {
+    -fx-pref-width: 220;
+    -fx-max-width: 220;
+    -fx-min-height: 42;
+}
+
+.input-field-with-eye {
+    -fx-pref-width: 220;
+    -fx-max-width: 220;
+    -fx-background-color: #f9fcff;
+    -fx-text-fill: #0d47a1;
+    -fx-prompt-text-fill: #90a4ae;
+    -fx-background-radius: 8;
+    -fx-padding: 10 40 10 12;
+    -fx-border-color: #bbdefb;
+    -fx-border-radius: 8;
+    -fx-font-size: 14px;
+}
+
+.input-field-with-eye:focused {
+    -fx-border-color: #64b5f6;
+}
+
+.eye-button-inside {
+    -fx-background-color: transparent;
+    -fx-padding: 0 12 0 8;
+    -fx-cursor: hand;
+    -fx-focus-traversable: false;
+    -fx-pref-width: 40;
+    -fx-max-width: 40;
+}
+
+.eye-button-inside:hover {
+    -fx-background-color: #e0e0e0;
+    -fx-background-radius: 8;
+}
+
+/* ================= REMEMBER CHECKBOX ================= */
+
+.remember-checkbox {
+    -fx-text-fill: #546e7a;
+    -fx-font-size: 13px;
+}
+
+.remember-checkbox .box {
+    -fx-background-color: #f9fcff;
+    -fx-border-color: #bbdefb;
+    -fx-border-radius: 4;
+}
+
+.remember-checkbox:selected .box {
+    -fx-background-color: #1976d2;
+    -fx-border-color: #1976d2;
+}
+
+/* ================= LOGIN BUTTON SHORT ================= */
+
+.login-button-short {
+    -fx-pref-width: 220;
+    -fx-max-width: 220;
+    -fx-background-color: linear-gradient(
+            to right,
+            #64b5f6,
+            #42a5f5
+    );
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 10;
+    -fx-cursor: hand;
+}
+
+.login-button-short:hover {
+    -fx-background-color: linear-gradient(
+            to right,
+            #42a5f5,
+            #1e88e5
+    );
+}
+
+/* ================= ERROR LABEL ================= */
+
+.error-label {
+    -fx-text-fill: #e53935;
+    -fx-font-size: 11px;
+}
+
+/* ================= FOOTER LABEL ================= */
+
+.footer-label {
+    -fx-text-fill: #90a4ae;
+    -fx-font-size: 11px;
+    -fx-padding: 10 0 0 0;
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard-background {
+    -fx-background-color: transparent;
+}
+
+.dashboard-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 18;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 16, 0, 0, 6);
+}
+
+.dashboard-header {
+    -fx-padding: 10 20 10 20;
+}
+
+.dashboard-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1565c0;
+}
+
+.dashboard-content {
+    -fx-padding: 15;
+}
+
+/* ================= INFO CARD (STATISTIK) ================= */
+
+.info-card {
+    -fx-padding: 22;
+    -fx-min-width: 230;
+    -fx-min-height: 130;
+    -fx-background-radius: 18;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 12, 0, 0, 4);
+    -fx-background-color: #e0e0e0;
+}
+
+.info-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.info-value {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+/* ✅ WARNA INFO CARD (INI YANG DIPAKAI) */
+.info-blue {
+    -fx-background-color: #1976d2;
+}
+
+.info-green {
+    -fx-background-color: #388e3c;
+}
+
+.info-orange {
+    -fx-background-color: #f57c00;
+}
+
+.info-purple {
+    -fx-background-color: #7b1fa2;
+}
+
+/* Warna tambahan untuk kotak kedua */
+.info-red {
+    -fx-background-color: linear-gradient(#ef5350, #e53935);
+}
+
+.info-yellow {
+    -fx-background-color: linear-gradient(#ffee58, #fdd835);
+}
+
+.info-cyan {
+    -fx-background-color: linear-gradient(#26c6da, #00acc1);
+}
+
+.info-pink {
+    -fx-background-color: linear-gradient(#ec407a, #d81b60);
+}
+
+/* ================= MENU CARD ================= */
+
+.menu-card {
+    -fx-background-color: #f9fcff;
+    -fx-padding: 26;
+    -fx-min-width: 220;
+    -fx-background-radius: 18;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 12, 0, 0, 4);
+}
+
+.menu-card:hover {
+    -fx-background-color: #e3f2fd;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.menu-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1565c0;
+}
+
+/* ================= FORM & TABLE ================= */
+
+.form-card,
+.table-card {
+    -fx-background-color: #f9fcff;
+    -fx-background-radius: 14;
+    -fx-padding: 15;
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1565c0;
+}
+
+/* ================= ACTION BUTTON ================= */
+
+.btn-add,
+.btn-update,
+.btn-delete,
+.btn-logout {
+    -fx-pref-width: 95;
+    -fx-background-radius: 8;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.btn-add {
+    -fx-background-color: #66bb6a;
+}
+
+.btn-update {
+    -fx-background-color: #42a5f5;
+}
+
+.btn-delete {
+    -fx-background-color: #ef5350;
+}
+
+/* LOGOUT / BACK */
+.btn-logout {
+    -fx-background-color: #e53935;
+}
+
+.btn-add:hover,
+.btn-update:hover,
+.btn-delete:hover,
+.btn-logout:hover {
+    -fx-opacity: 0.88;
+}
+
+/* ================= TABLE ================= */
+
+.table-view {
+    -fx-background-radius: 12;
+    -fx-background-color: #f9fcff;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #e3f2fd;
+    -fx-background-radius: 12 12 0 0;
+}
+
+.table-view .column-header {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1565c0;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #bbdefb;
+}
+
+.table-column {
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* ================= GRADIENT TITLE EFFECT ================= */
+
+.gradient-title {
+    -fx-font-size: 50px;
+    -fx-font-weight: 900;
+    -fx-text-fill: transparent;
+    -fx-background-color: linear-gradient(
+            to right,
+            #7C4DFF,
+            #536DFE,
+            #448AFF,
+            #40C4FF
+    );
+    -fx-background-clip: text;
+    -fx-effect: dropshadow(gaussian, rgba(103, 58, 183, 0.5), 4, 0, 0, 2);
+}
+
+/* Alternative contour/outline effect using layered shadows */
+.gradient-title-outline {
+    -fx-font-size: 50px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #512DA8;
+    -fx-effect: 
+        dropshadow(gaussian, rgba(255,255,255,0.8), 1, 0, 0, 1),
+        dropshadow(gaussian, rgba(103, 58, 183, 0.6), 3, 0, 0, 2),
+        dropshadow(gaussian, rgba(86, 54, 163, 0.4), 5, 0, 0, 3);
+}
+

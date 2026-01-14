@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.demo_fx.HalamanSettings"
+           styleClass="dashboard-background">
+
+    <BorderPane prefWidth="1000"
+                prefHeight="600"
+                styleClass="dashboard-card">
+
+        <!-- HEADER -->
+        <top>
+            <HBox spacing="10"
+                  alignment="CENTER_LEFT"
+                  styleClass="dashboard-header">
+
+                <Label text="Pengaturan Sekolah"
+                       styleClass="dashboard-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="BACK"
+                        styleClass="btn-logout"
+                        onAction="#backToDashboard"/>
+            </HBox>
+        </top>
+
+        <!-- CONTENT -->
+        <center>
+            <VBox spacing="20"
+                  alignment="TOP_CENTER"
+                  prefWidth="900"
+                  prefHeight="500"
+                  styleClass="dashboard-content">
+
+                <!-- PENGATURAN SEKOLAH -->
+                <VBox spacing="15"
+                      prefWidth="600"
+                      styleClass="form-card">
+
+                    <!-- Logo Preview -->
+                    <VBox alignment="CENTER" spacing="10">
+                        <ImageView fx:id="imgLogo"
+                                   fitWidth="150"
+                                   fitHeight="150"
+                                   preserveRatio="true">
+                            <Image url="@icon/siswa.png"/>
+                        </ImageView>
+                    </VBox>
+
+                    <!-- Upload Logo -->
+                    <Label text="Size 400x400px"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button text="Pilih Logo"
+                                styleClass="btn-primary"
+                                onAction="#uploadLogo"/>
+                        <Label fx:id="lblLogoPath" text="Belum ada logo"/>
+                    </HBox>
+
+                    <!-- Nama Sekolah -->
+                    <TextField fx:id="tfNamaSekolah"
+                               promptText="Nama Sekolah"
+                               styleClass="input-field"/>
+
+                    <!-- Alamat -->
+                    <TextArea fx:id="taAlamat"
+                              promptText="Alamat Sekolah"
+                              prefRowCount="3"
+                              wrapText="true"
+                              styleClass="input-area"/>
+
+                    <!-- Buttons -->
+                    <HBox spacing="10">
+                        <Button text="SIMPAN"
+                                styleClass="btn-add"
+                                onAction="#simpan"/>
+                        <Button text="PRATINJAU DI DASHBOARD"
+                                styleClass="btn-update"
+                                onAction="#pratinjau"/>
+                    </HBox>
+
+                </VBox>
+
+            </VBox>
+        </center>
+
+    </BorderPane>
+
+</StackPane>
+

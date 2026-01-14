@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.demo_fx.LoginController"
+           styleClass="login-background">
+
+    <VBox spacing="12"
+          alignment="CENTER"
+          styleClass="login-card">
+
+        <ImageView fitWidth="80" preserveRatio="true">
+            <image>
+                <Image url="/com/example/demo_fx/logo/logo.png"/>
+            </image>
+        </ImageView>
+
+        <Label text="LOGIN"
+               styleClass="login-title"/>
+
+        <TextField fx:id="usernameField"
+                   promptText="Username"
+                   styleClass="input-field-short"/>
+
+        <!-- Password field dengan icon eye di dalam -->
+        <StackPane styleClass="password-field-container">
+            <PasswordField fx:id="passwordField"
+                           promptText="Password"
+                           styleClass="input-field-with-eye"/>
+            <Button fx:id="togglePasswordButton"
+                    styleClass="eye-button-inside"
+                    onAction="#togglePassword"
+                    StackPane.alignment="CENTER_RIGHT">
+                <graphic>
+                    <ImageView fx:id="eyeIcon"
+                               fitWidth="16" fitHeight="16" preserveRatio="true"
+                               styleClass="eye-icon">
+                        <image>
+                            <Image url="/com/example/demo_fx/icon/eye.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+        </StackPane>
+
+        <CheckBox fx:id="rememberMeCheckBox"
+                  text="Ingat saya"
+                  styleClass="remember-checkbox"/>
+
+        <Button text="Login"
+                onAction="#login"
+                styleClass="login-button-short"/>
+
+        <Label fx:id="messageLabel"
+               visible="false"
+               styleClass="error-label"/>
+
+        <!-- Footer -->
+        <Label text="© 2025 UNUGHA - All Rights Reserved"
+               styleClass="footer-label"/>
+
+    </VBox>
+
+</StackPane>
+

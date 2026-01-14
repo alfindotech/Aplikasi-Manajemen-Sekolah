@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.demo_fx.HalamanCRUD"
+           styleClass="dashboard-background">
+
+    <BorderPane prefWidth="1100"
+                prefHeight="650"
+                styleClass="dashboard-card">
+
+        <!-- HEADER -->
+        <top>
+            <HBox spacing="10"
+                  alignment="CENTER_LEFT"
+                  styleClass="dashboard-header">
+
+                <Label text="Input Data Siswa"
+                       styleClass="dashboard-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="BACK"
+                        styleClass="btn-logout"
+                        onAction="#backToDashboard"/>
+            </HBox>
+        </top>
+
+        <!-- CONTENT -->
+        <center>
+            <HBox spacing="20"
+                  styleClass="dashboard-content">
+
+                <!-- FORM -->
+                <VBox spacing="10"
+                      prefWidth="300"
+                      styleClass="form-card">
+
+                    <Label text="Form Siswa"
+                           styleClass="section-title"/>
+
+                    <TextField fx:id="tfNama" promptText="Nama"/>
+                    <ComboBox fx:id="cbGender" promptText="Jenis Kelamin"/>
+                    <TextField fx:id="tfNis" promptText="NIS"/>
+                    <ComboBox fx:id="cbKelas" promptText="Kelas"/>
+                    <ComboBox fx:id="cbWaliKelas" promptText="Wali Kelas"/>
+                    <TextField fx:id="tfNoHp" promptText="No HP"/>
+                    <TextField fx:id="tfAlamat" promptText="Alamat"/>
+
+                    <HBox spacing="10">
+                        <Button text="Tambah"
+                                styleClass="btn-add"
+                                onAction="#addStudent"/>
+                        <Button text="Update"
+                                styleClass="btn-update"
+                                onAction="#updateStudent"/>
+                        <Button text="Hapus"
+                                styleClass="btn-delete"
+                                onAction="#deleteStudent"/>
+                    </HBox>
+                </VBox>
+
+                <!-- TABLE -->
+                <VBox spacing="10"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="table-card">
+
+                    <Label text="Data Siswa"
+                           styleClass="section-title"/>
+
+                    <!-- SEARCH -->
+                    <TextField fx:id="tfSearch"
+                               promptText="Cari nama / NIS / kelas..."
+                               prefWidth="260"/>
+
+                    <!-- EXPORT -->
+                    <HBox spacing="10">
+                        <Button text="Export Excel"
+                                styleClass="btn-update"
+                                onAction="#exportExcel"/>
+                        <Button text="Export PDF"
+                                styleClass="btn-update"
+                                onAction="#exportPdf"/>
+                    </HBox>
+
+                    <TableView fx:id="tableView"
+                               VBox.vgrow="ALWAYS"
+                               onMouseClicked="#onTableRowClicked">
+
+                        <columns>
+                            <TableColumn fx:id="colNo" text="No" prefWidth="40"/>
+                            <TableColumn fx:id="colNama" text="Nama" prefWidth="120"/>
+                            <TableColumn fx:id="colJenisKelamin" text="JK" prefWidth="60"/>
+                            <TableColumn fx:id="colNis" text="NIS" prefWidth="80"/>
+                            <TableColumn fx:id="colKelas" text="Kelas" prefWidth="70"/>
+                            <TableColumn fx:id="colWaliKelas" text="Wali Kelas" prefWidth="100"/>
+                            <TableColumn fx:id="colNoHp" text="No HP" prefWidth="90"/>
+                            <TableColumn fx:id="colAlamat" text="Alamat" prefWidth="120"/>
+                        </columns>
+
+                    </TableView>
+
+                </VBox>
+
+            </HBox>
+        </center>
+
+    </BorderPane>
+
+</StackPane>
+

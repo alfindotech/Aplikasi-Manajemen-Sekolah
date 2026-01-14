@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.demo_fx.HalamanWaliKelas"
+           styleClass="dashboard-background">
+
+    <BorderPane prefWidth="1000"
+                prefHeight="600"
+                styleClass="dashboard-card">
+
+        <!-- HEADER -->
+        <top>
+            <HBox spacing="10"
+                  alignment="CENTER_LEFT"
+                  styleClass="dashboard-header">
+
+                <Label text="Input Data Wali Kelas"
+                       styleClass="dashboard-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="BACK"
+                        styleClass="btn-logout"
+                        onAction="#backToDashboard"/>
+            </HBox>
+        </top>
+
+        <center>
+            <HBox spacing="20"
+                  styleClass="dashboard-content">
+
+                <!-- FORM INPUT -->
+                <VBox spacing="10"
+                      prefWidth="300"
+                      styleClass="form-card">
+
+                    <Label text="Form Wali Kelas"
+                           styleClass="section-title"/>
+
+                    <TextField fx:id="tfNama" promptText="Nama"/>
+                    <ComboBox fx:id="cbGender" promptText="Jenis Kelamin"/>
+                    <TextField fx:id="tfNis" promptText="NIP"/>
+                    <TextField fx:id="tfNoHp" promptText="No HP"/>
+                    <TextField fx:id="tfAlamat" promptText="Alamat"/>
+
+                    <HBox spacing="10">
+                        <Button text="Tambah"
+                                styleClass="btn-add"
+                                onAction="#add"/>
+                        <Button text="Update"
+                                styleClass="btn-update"
+                                onAction="#update"/>
+                        <Button text="Hapus"
+                                styleClass="btn-delete"
+                                onAction="#delete"/>
+                    </HBox>
+
+                </VBox>
+
+                <!-- TABLE -->
+                <VBox spacing="10"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="table-card">
+
+                    <Label text="Data Wali Kelas"
+                           styleClass="section-title"/>
+
+                    <TextField fx:id="tfSearch"
+                               promptText="Cari nama / NIP..."
+                               prefWidth="260"/>
+
+                    <HBox spacing="10">
+                        <Button text="Export Excel"
+                                styleClass="btn-update"
+                                onAction="#exportExcel"/>
+                        <Button text="Export PDF"
+                                styleClass="btn-update"
+                                onAction="#exportPdf"/>
+                    </HBox>
+
+                    <TableView fx:id="tableView"
+                               VBox.vgrow="ALWAYS"
+                               onMouseClicked="#onTableRowClicked">
+
+                        <columns>
+                            <TableColumn fx:id="colNo" text="No" prefWidth="40"/>
+                            <TableColumn fx:id="colNama" text="Nama" prefWidth="150"/>
+                            <TableColumn fx:id="colJenisKelamin" text="JK" prefWidth="60"/>
+                            <TableColumn fx:id="colNis" text="NIP" prefWidth="100"/>
+                            <TableColumn fx:id="colNoHp" text="No HP" prefWidth="100"/>
+                            <TableColumn fx:id="colAlamat" text="Alamat" prefWidth="150"/>
+                        </columns>
+
+                    </TableView>
+
+                </VBox>
+
+            </HBox>
+        </center>
+
+    </BorderPane>
+
+</StackPane>
+

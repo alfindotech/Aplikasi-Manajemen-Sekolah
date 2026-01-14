@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.demo_fx.DashboardController"
+           styleClass="dashboard-background">
+
+    <BorderPane styleClass="dashboard-card">
+
+        <!-- ================= HEADER ================= -->
+        <top>
+            <VBox spacing="15"
+                  alignment="CENTER"
+                  style="-fx-background-color: #E0F7FA; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 2); -fx-padding: 15;">
+                
+                <!-- Judul: APLIKASI MANAJEMEN SEKOLAH -->
+                <Label text="APLIKASI MANAJEMEN SEKOLAH"
+                       styleClass="gradient-title-outline"
+                       wrapText="true"/>
+
+                <!-- Logo dan Info Sekolah -->
+                <HBox spacing="20"
+                      alignment="CENTER">
+                    
+                    <!-- Logo Sekolah -->
+                    <ImageView fx:id="imgLogoSekolah"
+                               fitWidth="80"
+                               fitHeight="80"
+                               preserveRatio="true">
+                        <Image url="@icon/siswa.png"/>
+                    </ImageView>
+                    
+                    <!-- Nama dan Alamat Sekolah -->
+                    <VBox alignment="CENTER_LEFT"
+                          spacing="5">
+                        <Label fx:id="lblNamaSekolah"
+                               text="NAMA SEKOLAH"
+                               style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #37474F;"/>
+                        <Label fx:id="lblAlamatSekolah"
+                               text="Jl. Contoh No. 123"
+                               style="-fx-font-size: 14px; -fx-text-fill: #607D8B;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </top>
+
+        <!-- ================= CONTENT ================= -->
+        <center>
+            <VBox spacing="20"
+                  alignment="TOP_CENTER"
+                  fillWidth="true">
+
+                <!-- Spacer untuk jarak dari header -->
+                <Region minHeight="20"/>
+
+                <!-- ===== BARIS ATAS : 4 KOTAK STATISTIK (Responsif dengan GridPane) ===== -->
+                <GridPane hgap="15"
+                          vgap="15"
+                          alignment="CENTER">
+                    
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50" hgrow="ALWAYS" minWidth="100"/>
+                        <ColumnConstraints percentWidth="50" hgrow="ALWAYS" minWidth="100"/>
+                    </columnConstraints>
+
+                    <!-- KOTAK 1: JUMLAH SISWA (BIRU) - Baris 0, Kolom 0 -->
+                    <VBox alignment="CENTER"
+                          spacing="5"
+                          GridPane.rowIndex="0"
+                          GridPane.columnIndex="0"
+                          style="-fx-background-color: #1976d2; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 3); -fx-padding: 12;">
+                        <Label text="Jumlah Siswa"
+                               style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label fx:id="lblSiswa"
+                               text="0"
+                               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    </VBox>
+
+                    <!-- KOTAK 2: JUMLAH WALI KELAS (HIJAU) - Baris 0, Kolom 1 -->
+                    <VBox alignment="CENTER"
+                          spacing="5"
+                          GridPane.rowIndex="0"
+                          GridPane.columnIndex="1"
+                          style="-fx-background-color: #388e3c; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 3); -fx-padding: 12;">
+                        <Label text="Jumlah Wali Kelas"
+                               style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label fx:id="lblWali"
+                               text="0"
+                               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    </VBox>
+
+                    <!-- KOTAK 3: JUMLAH KELAS (ORANYE) - Baris 1, Kolom 0 -->
+                    <VBox alignment="CENTER"
+                          spacing="5"
+                          GridPane.rowIndex="1"
+                          GridPane.columnIndex="0"
+                          style="-fx-background-color: #f57c00; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 3); -fx-padding: 12;">
+                        <Label text="Jumlah Kelas"
+                               style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label fx:id="lblKelas"
+                               text="0"
+                               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    </VBox>
+
+                    <!-- KOTAK 4: JUMLAH USER (UNGU) - Baris 1, Kolom 1 -->
+                    <VBox alignment="CENTER"
+                          spacing="5"
+                          GridPane.rowIndex="1"
+                          GridPane.columnIndex="1"
+                          style="-fx-background-color: #7b1fa2; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 3); -fx-padding: 12;">
+                        <Label text="Jumlah User"
+                               style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label fx:id="lblUser"
+                               text="0"
+                               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    </VBox>
+
+                </GridPane>
+
+                <!-- ===== ICONS ROW (Responsif dengan WrapPane) ===== -->
+                <FlowPane hgap="20"
+                          vgap="15"
+                          alignment="CENTER"
+                          columnHalignment="CENTER"
+                          prefWrapLength="400">
+                    
+                    <!-- Icon Data Siswa -->
+                    <VBox fx:id="iconContainerSiswa"
+                          alignment="CENTER"
+                          spacing="5"
+                          styleClass="clickable-icon">
+                        <ImageView fitWidth="56"
+                                   fitHeight="56"
+                                   preserveRatio="true"
+                                   onMouseClicked="#iconDataSiswa">
+                            <Image url="@icon/siswa.png"/>
+                        </ImageView>
+                        <Label text="Data Siswa"
+                               styleClass="icon-label"/>
+                    </VBox>
+
+                    <!-- Icon Data Wali Kelas -->
+                    <VBox fx:id="iconContainerWali"
+                          alignment="CENTER"
+                          spacing="5"
+                          styleClass="clickable-icon">
+                        <ImageView fitWidth="56"
+                                   fitHeight="56"
+                                   preserveRatio="true"
+                                   onMouseClicked="#iconDataWali">
+                            <Image url="@icon/wali.png"/>
+                        </ImageView>
+                        <Label text="Data Wali"
+                               styleClass="icon-label"/>
+                    </VBox>
+
+                    <!-- Icon Data Kelas -->
+                    <VBox fx:id="iconContainerKelas"
+                          alignment="CENTER"
+                          spacing="5"
+                          styleClass="clickable-icon">
+                        <ImageView fitWidth="56"
+                                   fitHeight="56"
+                                   preserveRatio="true"
+                                   onMouseClicked="#iconDataKelas">
+                            <Image url="@icon/kelas.png"/>
+                        </ImageView>
+                        <Label text="Data Kelas"
+                               styleClass="icon-label"/>
+                    </VBox>
+
+                    <!-- Icon Data User -->
+                    <VBox fx:id="iconContainerUser"
+                          alignment="CENTER"
+                          spacing="5"
+                          styleClass="clickable-icon">
+                        <ImageView fitWidth="56"
+                                   fitHeight="56"
+                                   preserveRatio="true"
+                                   onMouseClicked="#iconDataUser">
+                            <Image url="@icon/user.png"/>
+                        </ImageView>
+                        <Label text="Data User"
+                               styleClass="icon-label"/>
+                    </VBox>
+
+                    <!-- Icon Pengaturan -->
+                    <VBox fx:id="iconContainerSettings"
+                          alignment="CENTER"
+                          spacing="5"
+                          styleClass="clickable-icon">
+                        <ImageView fitWidth="56"
+                                   fitHeight="56"
+                                   preserveRatio="true"
+                                   onMouseClicked="#iconSettings">
+                            <Image url="@icon/setting.png"/>
+                        </ImageView>
+                        <Label text="Pengaturan"
+                               styleClass="icon-label"/>
+                    </VBox>
+
+                    <!-- Icon Logout -->
+                    <VBox fx:id="iconContainerLogout"
+                          alignment="CENTER"
+                          spacing="5"
+                          styleClass="clickable-icon">
+                        <ImageView fitWidth="56"
+                                   fitHeight="56"
+                                   preserveRatio="true"
+                                   onMouseClicked="#logout">
+                            <Image url="@icon/logout.png"/>
+                        </ImageView>
+                        <Label text="Logout"
+                               styleClass="icon-label"/>
+                    </VBox>
+                </FlowPane>
+
+            </VBox>
+        </center>
+
+        <!-- ================= FOOTER ================= -->
+        <bottom>
+            <HBox alignment="CENTER"
+                  style="-fx-padding: 10;">
+                <Label text="© 2025 UNUGHA - All Rights Reserved"
+                       styleClass="footer-label"/>
+            </HBox>
+        </bottom>
+
+    </BorderPane>
+
+</StackPane>
+

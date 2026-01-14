@@ -1,0 +1,95 @@
+package com.example.demo_fx
+
+import javafx.fxml.FXML
+import javafx.scene.control.Alert
+import javafx.scene.control.Label
+import javafx.scene.control.TextArea
+import javafx.scene.control.TextField
+import javafx.scene.image.Image
+import javafx.scene.image.ImageView
+import javafx.stage.FileChooser
+import javafx.stage.Stage
+import java.io.File
+
+class HalamanSettings {
+
+    @FXML lateinit var imgLogo: ImageView
+    @FXML lateinit var lblLogoPath: Label
+    @FXML lateinit var tfNamaSekolah: TextField
+    @FXML lateinit var taAlamat: TextArea
+
+    private val settingsDao = SettingsDao()
+    private var currentLogoPath: String = ""
+
+    @FXML
+    fun initialize() {
+        val settings = settingsDao.get()
+        tfNamaSekolah.text = settings.namaSekolah
+        taAlamat.text = settings.alamat
+        currentLogoPath = settings.logoPath
+
+        if (settings.logoPath.isNotBlank()) {
+            lblLogoPath.text = settings.logoPath
+            try {
+                val file = File(settings.logoPath)
+                if (file.exists()) {
+                    imgLogo.image = Image(file.toURI().toString())
+                }
+            } catch (e: Exception) {
+                println("Error loading logo: ${e.message}")
+            }
+        }
+    }
+
+    @FXML
+    fun uploadLogo() {
+        val fileChooser = FileChooser()
+        fileChooser.title = "Pilih Logo Sekolah"
+        fileChooser.extensionFilters.add(
+            FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg", "*.gif")
+        )
+
+        val stage = tfNamaSekolah.scene.window as Stage
+        val file = fileChooser.showOpenDialog(stage)
+
+        if (file != null) {
+            currentLogoPath = file.absolutePath
+            lblLogoPath.text = file.name
+            imgLogo.image = Image(file.toURI().toString())
+        }
+    }
+
+    @FXML
+    fun simpan() {
+        val settings = Settings(
+            id = 1,
+            namaSekolah = tfNamaSekolah.text,
+            alamat = taAlamat.text,
+            logoPath = currentLogoPath
+        )
+
+        settingsDao.update(settings)
+        Alert(Alert.AlertType.INFORMATION, "Pengaturan berhasil disimpan!").show()
+    }
+
+    @FXML
+    fun pratinjau() {
+        // Simpan dulu
+        val settings = Settings(
+            id = 1,
+            namaSekolah = tfNamaSekolah.text,
+            alamat = taAlamat.text,
+            logoPath = currentLogoPath
+        )
+        settingsDao.update(settings)
+
+        Alert(Alert.AlertType.INFORMATION, "Pengaturan disimpan. Silakan cek dashboard untuk melihat pratinjau!").show()
+    }
+
+    @FXML
+    fun backToDashboard() {
+        val stage = tfNamaSekolah.scene.window as Stage
+        Navigator.openDashboard(stage)
+    }
+}
+

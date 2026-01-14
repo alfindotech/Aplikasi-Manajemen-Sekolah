@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.demo_fx.HalamanUser"
+           styleClass="dashboard-background">
+
+    <BorderPane prefWidth="1000"
+                prefHeight="600"
+                styleClass="dashboard-card">
+
+        <!-- HEADER -->
+        <top>
+            <HBox spacing="10"
+                  alignment="CENTER_LEFT"
+                  styleClass="dashboard-header">
+
+                <Label text="Manajemen User"
+                       styleClass="dashboard-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="BACK"
+                        styleClass="btn-logout"
+                        onAction="#backToDashboard"/>
+            </HBox>
+        </top>
+
+        <!-- CONTENT -->
+        <center>
+            <HBox spacing="20"
+                  styleClass="dashboard-content">
+
+                <!-- FORM -->
+                <VBox spacing="10"
+                      prefWidth="300"
+                      styleClass="form-card">
+
+                    <Label text="Form User"
+                           styleClass="section-title"/>
+
+                    <TextField fx:id="tfUsername" promptText="Username"/>
+                    <PasswordField fx:id="tfPassword" promptText="Password"/>
+                    <ComboBox fx:id="cbRole" promptText="Role"/>
+
+                    <HBox spacing="10">
+                        <Button text="Tambah"
+                                styleClass="btn-add"
+                                onAction="#add"/>
+                        <Button text="Update"
+                                styleClass="btn-update"
+                                onAction="#update"/>
+                        <Button text="Hapus"
+                                styleClass="btn-delete"
+                                onAction="#delete"/>
+                    </HBox>
+                </VBox>
+
+                <!-- TABLE -->
+                <VBox spacing="10"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="table-card">
+
+                    <Label text="Data User"
+                           styleClass="section-title"/>
+
+                    <!-- SEARCH -->
+                    <TextField fx:id="tfSearch"
+                               promptText="Cari username..."
+                               prefWidth="260"/>
+
+                    <!-- EXPORT -->
+                    <HBox spacing="10">
+                        <Button text="Export CSV"
+                                styleClass="btn-update"
+                                onAction="#exportExcel"/>
+                    </HBox>
+
+                    <TableView fx:id="tableView"
+                               VBox.vgrow="ALWAYS">
+
+                        <columns>
+                            <TableColumn fx:id="colNo" text="No"/>
+                            <TableColumn fx:id="colUsername" text="Username"/>
+                            <TableColumn fx:id="colPassword" text="Password"/>
+                            <TableColumn fx:id="colRole" text="Role"/>
+                        </columns>
+
+                    </TableView>
+
+                </VBox>
+
+            </HBox>
+        </center>
+
+    </BorderPane>
+
+</StackPane>
+
+

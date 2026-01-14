@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.demo_fx.RegisterController"
+           styleClass="login-background">
+
+    <VBox alignment="CENTER"
+          prefWidth="240"
+          spacing="15"
+          styleClass="login-card">
+
+        <Region prefHeight="25"/>
+
+        <ImageView fitWidth="90" preserveRatio="true">
+            <image>
+                <Image url="@logo/logo.png"/>
+            </image>
+        </ImageView>
+
+        <Label text="REGISTER USER"
+               styleClass="login-title"/>
+
+        <TextField fx:id="usernameField"
+                   promptText="Username"/>
+
+        <PasswordField fx:id="passwordField"
+                       promptText="Password"/>
+
+        <PasswordField fx:id="confirmPasswordField"
+                       promptText="Konfirmasi Password"/>
+
+        <Button text="Daftar"
+                onAction="#register"/>
+
+        <Label fx:id="messageLabel"
+               visible="false"
+               styleClass="error-label"/>
+
+        <Label text="Kembali ke Login"
+               styleClass="register-link"
+               onMouseClicked="#backToLogin"/>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <Separator/>
+
+        <Label text="© UNUGHA CILACAP"
+               styleClass="login-footer"/>
+
+    </VBox>
+
+</StackPane>

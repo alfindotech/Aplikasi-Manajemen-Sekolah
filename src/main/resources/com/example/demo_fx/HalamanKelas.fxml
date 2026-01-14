@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.demo_fx.HalamanKelas"
+           styleClass="dashboard-background">
+
+    <BorderPane prefWidth="800"
+                prefHeight="500"
+                styleClass="dashboard-card">
+
+        <!-- HEADER -->
+        <top>
+            <HBox spacing="10"
+                  alignment="CENTER_LEFT"
+                  styleClass="dashboard-header">
+
+                <Label text="Data Kelas"
+                       styleClass="dashboard-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="BACK"
+                        styleClass="btn-logout"
+                        onAction="#backToDashboard"/>
+            </HBox>
+        </top>
+
+        <!-- CONTENT -->
+        <center>
+            <HBox spacing="20"
+                  styleClass="dashboard-content">
+
+                <!-- FORM -->
+                <VBox spacing="10"
+                      prefWidth="250"
+                      styleClass="form-card">
+
+                    <Label text="Form Kelas"
+                           styleClass="section-title"/>
+
+                    <TextField fx:id="tfKelas" promptText="Kelas (contoh: 7)"/>
+                    <TextField fx:id="tfJurusan" promptText="Jurusan (contoh: B)"/>
+
+                    <HBox spacing="10">
+                        <Button text="Tambah"
+                                styleClass="btn-add"
+                                onAction="#add"/>
+                        <Button text="Update"
+                                styleClass="btn-update"
+                                onAction="#update"/>
+                        <Button text="Hapus"
+                                styleClass="btn-delete"
+                                onAction="#delete"/>
+                    </HBox>
+                </VBox>
+
+                <!-- TABLE -->
+                <VBox spacing="10"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="table-card">
+
+                    <Label text="Daftar Kelas"
+                           styleClass="section-title"/>
+
+                    <!-- SEARCH -->
+                    <TextField fx:id="tfSearch"
+                               promptText="Cari kelas / jurusan..."
+                               prefWidth="260"/>
+
+                    <TableView fx:id="tableView"
+                               VBox.vgrow="ALWAYS"
+                               onMouseClicked="#onTableRowClicked">
+
+                        <columns>
+                            <TableColumn fx:id="colNo" text="No" prefWidth="50"/>
+                            <TableColumn fx:id="colKelas" text="Kelas"/>
+                            <TableColumn fx:id="colJurusan" text="Jurusan"/>
+                        </columns>
+
+                    </TableView>
+
+                </VBox>
+
+            </HBox>
+        </center>
+
+    </BorderPane>
+
+</StackPane>
+
